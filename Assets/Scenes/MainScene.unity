@@ -565,7 +565,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 191ebcfc9f7d05e468b1b76c0ec5a8d1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1067,9 +1067,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blockPrefab: {fileID: 5817870322965266472, guid: e2a3f183643494e4581083696fb9f064, type: 3}
-  spawnPoints:
-  - {fileID: 1228091062}
-  - {fileID: 560264540}
+  correctSpawnPoint: {fileID: 1228091062}
+  wrongSpawnPoint: {fileID: 560264540}
 --- !u!4 &1089896963
 Transform:
   m_ObjectHideFlags: 0

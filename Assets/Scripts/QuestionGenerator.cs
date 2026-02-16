@@ -1,5 +1,5 @@
-using System; 
-using System.Collections.Generic;
+using System;
+
 public struct Question
 {
     public int a, b;
@@ -23,16 +23,13 @@ public static class QuestionGenerator
         return new Question { a = a, b = b, op = op };
     }
 
-    public static List<int> GetAnswers(Question q, int count = 3)
+    public static int GetWrongAnswer(Question q)
     {
-        var answers = new HashSet<int> { q.Result };
-        while (answers.Count < count)
+        int wrong;
+        do
         {
-            int delta = rng.Next(-3, 4);
-            int candidate = q.Result + delta;
-            if (candidate != q.Result && candidate >= 0)
-                answers.Add(candidate);
-        }
-        return new List<int>(answers);
+            wrong = q.Result + rng.Next(-3, 4); // випадкове відхилення
+        } while (wrong == q.Result || wrong < 0);
+        return wrong;
     }
 }

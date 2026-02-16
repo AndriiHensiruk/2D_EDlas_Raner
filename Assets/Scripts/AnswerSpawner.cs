@@ -1,24 +1,28 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 public class AnswerSpawner : MonoBehaviour
 {
     public AnswerBlock blockPrefab;
-    public Transform[] spawnPoints; // позиції для блоків
+    public Transform correctSpawnPoint;   // позиція для правильного блоку
+    public Transform wrongSpawnPoint;     // позиція для неправильного блоку
 
     public void SpawnAnswers(Question q)
     {
-        // очистити старі блоки
+        // Спочатку очищаємо старі блоки
         foreach (Transform child in transform)
         {
             Destroy(child.gameObject);
         }
 
-        var answers = QuestionGenerator.GetAnswers(q, spawnPoints.Length);
-        for (int i = 0; i < spawnPoints.Length; i++)
-        {
-            var block = Instantiate(blockPrefab, spawnPoints[i].position, Quaternion.identity, transform);
-            block.SetValue(answers[i]);
-        }
+        // Правильний блок
+        var correctBlock = Instantiate(blockPrefab, correctSpawnPoint.position, Quaternion.identity, transform);
+        correctBlock.SetValue(q.Result);
+        correctBlock.moveSpeed = Random.Range(2f, 5f);
+
+        // Неправильний блок
+        int wrongAnswer = QuestionGenerator.GetWrongAnswer(q);
+        var wrongBlock = Instantiate(blockPrefab, wrongSpawnPoint.position, Quaternion.identity, transform);
+        wrongBlock.SetValue(wrongAnswer);
+        wrongBlock.moveSpeed = Random.Range(2f, 5f);
     }
 }
